@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+
+# Blender preview renders + logs (rebuild with art/build.sh)
+art/out/
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ascend Arena — Audio Preview</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; background: #14161c; color: #e8e2cf; margin: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 20px 0 8px; color: #d8b45a; }
+  .grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { background: #262a35; color: #e8e2cf; border: 1px solid #3c4252; border-radius: 4px; padding: 6px 10px; cursor: pointer; font: inherit; }
+  button:hover { border-color: #d8b45a; }
+  button.on { background: #6b2a24; border-color: #d8b45a; }
+  label { margin-right: 16px; }
+  #log { white-space: pre; font: 12px ui-monospace, monospace; background: #0d0f13; padding: 10px; max-height: 320px; overflow: auto; }
+  .hint { color: #8d8a80; }
+</style>
+</head>
+<body>
+<h1>Ascend Arena — Audio Preview</h1>
+<p class="hint">Click any button (the first click unlocks audio). Everything is synthesized live in WebAudio.</p>
+<h2>Volumes</h2>
+<div>
+  <label>Master <input id="vMaster" type="range" min="0" max="1" step="0.01" value="0.8" /></label>
+  <label>Music <input id="vMusic" type="range" min="0" max="1" step="0.01" value="0.5" /></label>
+  <label>SFX <input id="vSfx" type="range" min="0" max="1" step="0.01" value="0.8" /></label>
+</div>
+<h2>Music</h2>
+<div class="grid" id="music"></div>
+<h2>Sound effects</h2>
+<div class="grid" id="sfx"></div>
+<h2>Tests</h2>
+<div class="grid">
+  <button id="stress">Stress: 60 hits in 0.2 s</button>
+  <button id="spatial">Spatial sweep (playAt left to right)</button>
+  <button id="offline">Render all offline (peak / RMS)</button>
+</div>
+<h2>Log</h2>
+<div id="log"></div>
+<script type="module" src="./audio_preview.ts"></script>
+</body>
+</html>

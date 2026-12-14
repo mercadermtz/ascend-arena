@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a08" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Ascend Arena</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c98a12'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff8e1' font-family='serif'%3E%E7%99%BB%3C/text%3E%3C/svg%3E" />
+    <!-- pdm.46: loading styles inline. style.css arrives with the JS bundle, so before this the loader was unstyled text on white -->
+    <style>
+      html, body { margin: 0; background: #0c0a08; }
+      .loading { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"), radial-gradient(ellipse 60% 55% at 50% 46%, #241c12 0%, #120e0a 60%, #0a0806 100%);
+        font-family: 'Songti SC', 'Noto Serif SC', 'Noto Serif CJK SC', 'STSong', 'Source Han Serif SC', Georgia, serif; color: #ffd45e; transition: opacity .6s cubic-bezier(.4,0,.2,1); }
+      .loading.out { opacity: 0; pointer-events: none; }
+      .loading .seal { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; font-weight: 900; color: #fff8e1;
+        background: radial-gradient(circle at 35% 30%, #e0a52a, #9c6208); box-shadow: 0 0 0 2px #0c0a08, 0 0 0 3px rgba(214,178,96,.8), 0 0 28px rgba(255,212,94,.35); }
+      .loading .name { font-size: 22px; font-weight: 900; letter-spacing: 8px; margin-right: -8px; background: linear-gradient(180deg, #fff1c4, #ffd45e 55%, #c98a12); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .loading .bar { width: 220px; height: 3px; border-radius: 2px; background: rgba(214,178,96,.18); overflow: hidden; }
+      .loading .bar i { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, rgba(255,212,94,0), #ffd45e, rgba(255,212,94,0)); animation: aaLoad 1.3s ease-in-out infinite; }
+      .loading .msg { font-size: 13px; letter-spacing: 3px; margin-right: -3px; color: #a9a190; }
+      @keyframes aaLoad { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .loading .bar i { animation: none; width: 100%; opacity: .5; } }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="menu"></div>
+    <div id="overlay"></div>
+    <div id="loading" class="loading" role="status" aria-live="polite"><div class="seal">登</div><div class="name">ASCEND ARENA</div><div class="bar"><i></i></div><div class="msg">Gathering qi…</div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

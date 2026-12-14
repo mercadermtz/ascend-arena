@@ -1,0 +1,68 @@
+{
+  "schema": "codeart2d.fx.v1",
+  "canvas": [96, 96],
+  "origin": [48, 72],
+  "palette": {
+    "white": "#ffffff", "gold": "#ffcd75", "ember": "#ef7d57", "red": "#b13e53",
+    "ice": "#a6f0ff", "cyan": "#41a6f6", "blue": "#3b5dc9", "navy": "#29366f",
+    "lilac": "#e0b8ff", "violet": "#b45eff", "purple": "#6a2fb0",
+    "orange": "#ffa64d", "lime": "#c8ff7a", "green": "#38b764", "teal": "#257179",
+    "dust-hi": "#d8c8aa", "dust-mid": "#a8957a", "dust-lo": "#6f6050",
+    "ink": "#1a1c2c"
+  },
+  "routes": ["pixel", "runtime"],
+  "effects": [
+    {"id": "slash", "durationMs": 350, "impactMs": 150, "seed": 7, "outline": "ink",
+     "ramps": {"blade": ["white", "ice", "cyan", "blue"], "spark": ["white", "ice", "cyan"]},
+     "primitives": [
+       {"type": "slash", "ramp": "blade", "center": [44, 50], "radius": 24, "from": -140, "to": 40, "width": 9, "trail": 0.9},
+       {"type": "flash", "ramp": "spark", "origin": [64, 64], "radius": 3, "rays": 4, "rayLength": 9, "rotation": 45, "lifeMs": 100},
+       {"type": "sparks", "ramp": "spark", "origin": [64, 64], "count": 8, "angle": 20, "spread": 120, "speed": 60, "lifeMs": 200, "length": 4, "gravity": 60}]},
+    {"id": "mace_hit", "durationMs": 450, "impactMs": 0, "seed": 13, "outline": "ink",
+     "ramps": {"hot": ["white", "gold", "orange", "ember"]},
+     "primitives": [
+       {"type": "flash", "ramp": "hot", "origin": [48, 70], "radius": 5, "rays": 6, "rayLength": 14, "lifeMs": 120},
+       {"type": "ring", "ramp": "hot", "origin": [48, 72], "radius": [4, 30], "width": [4, 1], "squash": 0.45, "lifeMs": 320},
+       {"type": "sparks", "ramp": "hot", "origin": [48, 70], "count": 12, "angle": -90, "spread": 160, "speed": 80, "lifeMs": 260, "length": 4, "gravity": 160},
+       {"type": "dust", "colors": ["dust-hi", "dust-mid", "dust-lo"], "origin": [48, 74], "count": 7, "spread": 30, "rise": 8, "drift": 8, "radius": [1.5, 3.5], "lifeMs": 440}]},
+    {"id": "bolt", "durationMs": 400, "impactMs": 0, "seed": 5, "loop": true, "outline": "ink",
+     "primitives": [
+       {"type": "projectile", "colors": ["white", "gold", "orange", "ember"], "origin": [56, 48], "angle": 0, "radius": 5, "trail": 22, "orbiters": 3}]},
+    {"id": "bolt_hit", "durationMs": 350, "impactMs": 0, "seed": 17, "outline": "ink",
+     "ramps": {"arc": ["white", "lilac", "violet", "purple"], "fire": ["white", "gold", "orange", "ember"]},
+     "primitives": [
+       {"type": "flash", "ramp": "fire", "origin": [48, 48], "radius": 6, "rays": 8, "rayLength": 14, "lifeMs": 110},
+       {"type": "ring", "ramp": "arc", "origin": [48, 48], "radius": [4, 24], "width": [3, 1], "lifeMs": 260},
+       {"type": "sparks", "ramp": "fire", "origin": [48, 48], "count": 14, "spread": 360, "speed": 75, "lifeMs": 240, "length": 4}]},
+    {"id": "cast", "durationMs": 700, "impactMs": 300, "seed": 23, "outline": "ink",
+     "ramps": {"rune": ["white", "lilac", "violet", "purple"], "mote": ["white", "gold", "orange"]},
+     "primitives": [
+       {"type": "ring", "ramp": "rune", "origin": [48, 74], "atMs": 0, "radius": [30, 10], "width": [2, 3], "squash": 0.4, "lifeMs": 300},
+       {"type": "ring", "ramp": "rune", "origin": [48, 74], "atMs": 300, "radius": [8, 34], "width": [4, 1], "squash": 0.4, "lifeMs": 360},
+       {"type": "flash", "ramp": "mote", "origin": [48, 18], "atMs": 300, "radius": 5, "rays": 8, "rayLength": 13, "lifeMs": 140},
+       {"type": "sparks", "ramp": "mote", "origin": [48, 70], "atMs": 300, "count": 14, "angle": -90, "spread": 50, "speed": 70, "lifeMs": 380, "length": 3}]},
+    {"id": "guard", "durationMs": 300, "impactMs": 0, "seed": 29, "outline": "ink",
+     "ramps": {"ward": ["white", "ice", "cyan", "blue"]},
+     "primitives": [
+       {"type": "flash", "ramp": "ward", "origin": [60, 46], "radius": 6, "rays": 6, "rayLength": 12, "lifeMs": 120},
+       {"type": "ring", "ramp": "ward", "origin": [60, 46], "radius": [6, 22], "width": [3, 1], "squash": 1.6, "lifeMs": 260},
+       {"type": "sparks", "ramp": "ward", "origin": [62, 46], "count": 8, "angle": 0, "spread": 140, "speed": 60, "lifeMs": 200, "length": 3}]},
+    {"id": "slam", "durationMs": 600, "impactMs": 0, "seed": 31, "outline": "ink",
+     "ramps": {"quake": ["lime", "green", "teal", "navy"], "rock": ["dust-hi", "dust-mid", "dust-lo"]},
+     "primitives": [
+       {"type": "ring", "ramp": "quake", "origin": [48, 74], "radius": [6, 44], "width": [5, 1], "squash": 0.4, "lifeMs": 420},
+       {"type": "ring", "ramp": "rock", "origin": [48, 74], "atMs": 80, "radius": [4, 30], "width": [3, 1], "squash": 0.4, "lifeMs": 380},
+       {"type": "sparks", "ramp": "rock", "origin": [48, 72], "count": 14, "angle": -90, "spread": 150, "speed": 90, "lifeMs": 380, "length": 3, "width": 2, "gravity": 220},
+       {"type": "dust", "colors": ["dust-hi", "dust-mid", "dust-lo"], "origin": [48, 76], "count": 12, "spread": 44, "rise": 12, "drift": 12, "radius": [2, 5], "lifeMs": 580}]},
+    {"id": "hit", "durationMs": 250, "impactMs": 0, "seed": 37, "outline": "ink",
+     "ramps": {"pain": ["white", "gold", "ember", "red"]},
+     "primitives": [
+       {"type": "flash", "ramp": "pain", "origin": [48, 48], "radius": 4, "rays": 4, "rayLength": 10, "rotation": 45, "lifeMs": 100},
+       {"type": "sparks", "ramp": "pain", "origin": [48, 48], "count": 8, "spread": 360, "speed": 60, "lifeMs": 200, "length": 3}]},
+    {"id": "poof", "durationMs": 600, "impactMs": 0, "seed": 41,
+     "ramps": {"smoke": ["white", "dust-hi", "dust-mid", "dust-lo"]},
+     "primitives": [
+       {"type": "ring", "ramp": "smoke", "origin": [48, 74], "radius": [4, 28], "width": [3, 1], "squash": 0.4, "lifeMs": 300},
+       {"type": "dust", "colors": ["white", "dust-hi", "dust-mid", "dust-lo"], "origin": [48, 70], "count": 10, "spread": 30, "rise": 22, "drift": 8, "radius": [2, 5], "lifeMs": 580}]}
+  ]
+}

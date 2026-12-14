@@ -1,0 +1,67 @@
+{
+  "behemoth": {
+    "draws": 3,
+    "tris": 804,
+    "materials": 3
+  },
+  "boar": {
+    "draws": 3,
+    "tris": 544,
+    "materials": 3
+  },
+  "core": {
+    "draws": 6,
+    "tris": 904,
+    "materials": 5
+  },
+  "hero:hua": {
+    "draws": 14,
+    "tris": 3758,
+    "materials": 13
+  },
+  "hero:lei": {
+    "draws": 14,
+    "tris": 3239,
+    "materials": 11
+  },
+  "hero:shi": {
+    "draws": 9,
+    "tris": 3300,
+    "materials": 9
+  },
+  "hero:yun": {
+    "draws": 11,
+    "tris": 3294,
+    "materials": 11
+  },
+  "lantern": {
+    "draws": 4,
+    "tris": 368,
+    "materials": 4
+  },
+  "moth": {
+    "draws": 11,
+    "tris": 472,
+    "materials": 5
+  },
+  "puppet": {
+    "draws": 3,
+    "tris": 152,
+    "materials": 3
+  },
+  "toad": {
+    "draws": 9,
+    "tris": 1484,
+    "materials": 9
+  },
+  "tower": {
+    "draws": 6,
+    "tris": 800,
+    "materials": 6
+  },
+  "wolf": {
+    "draws": 2,
+    "tris": 328,
+    "materials": 2
+  }
+}
